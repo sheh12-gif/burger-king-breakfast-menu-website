@@ -1,0 +1,30 @@
+# =============================================================
+# BK Breakfast Menus — Hostinger (Apache / LiteSpeed) config
+# Repo root == document root (public_html) on deploy.
+# =============================================================
+
+# -------------------------------------------------------------
+# 1) Serve our custom 404 page for any non-existent URL
+#    (e.g. https://bkbreakfastmenus.us/r → rendered 404.html
+#    with our header, footer, message and homepage button),
+#    instead of the host's default error page.
+# -------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# -------------------------------------------------------------
+# 2) Canonicalization: force https + non-www (301)
+#    https://bkbreakfastmenus.us is the sole canonical host.
+# -------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # a) Force HTTPS: http://bkbreakfastmenus.us/... or http://www.bkbreakfastmenus.us/...
+  #    -> https://bkbreakfastmenus.us/...   (single 301; query string is preserved)
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://bkbreakfastmenus.us/$1 [R=301,L]
+
+  # b) Redirect www -> non-www on HTTPS:
+  #    https://www.bkbreakfastmenus.us/... -> https://bkbreakfastmenus.us/...
+  RewriteCond %{HTTP_HOST} ^www\.bkbreakfastmenus\.us$ [NC]
+  RewriteRule ^(.*)$ https://bkbreakfastmenus.us/$1 [R=301,L]
+</IfModule>
