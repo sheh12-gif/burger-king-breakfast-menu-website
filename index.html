@@ -80,9 +80,30 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "BK Breakfast Menu USA Guide",
-    "url": "https://bkbreakfastmenus.us/"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://bkbreakfastmenus.us/#website",
+        "name": "BK Breakfast Menu USA Guide",
+        "url": "https://bkbreakfastmenus.us/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bkbreakfastmenus.us/#webpage",
+        "url": "https://bkbreakfastmenus.us/",
+        "name": "Burger King Breakfast Menu With Prices December 2026",
+        "isPartOf": { "@id": "https://bkbreakfastmenus.us/#website" },
+        "primaryImageOfPage": { "@id": "https://bkbreakfastmenus.us/images/burger-king-breakfast-menu.webp#primaryimage" },
+        "image": { "@id": "https://bkbreakfastmenus.us/images/burger-king-breakfast-menu.webp#primaryimage" }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://bkbreakfastmenus.us/images/burger-king-breakfast-menu.webp#primaryimage",
+        "url": "https://bkbreakfastmenus.us/images/burger-king-breakfast-menu.webp",
+        "contentUrl": "https://bkbreakfastmenus.us/images/burger-king-breakfast-menu.webp",
+        "caption": "Burger King Breakfast Menu With Prices and Calories 2026"
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -302,12 +323,6 @@
 
   <!-- ==================== HERO SECTION ==================== -->
   <section class="relative overflow-hidden bg-bk-creamLight border-b border-bk-sand">
-    <!-- Faint Full-Hero Watermark Background Image -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.09] saturate-75 scale-105"
-      style="background-image: url('/images/burger-king-breakfast-menu.webp');"
-    ></div>
     <!-- Soft Cream Gradient Overlay for Crisp Readability -->
     <div
       aria-hidden="true"
